@@ -21,6 +21,7 @@ from pathlib import Path
 from acars_log import AcarsLog
 from hoppie import Hoppie, HoppieError, RESPONSES, decode_cpdlc
 from slips import Line, Slip
+from paths import DATA
 
 log = logging.getLogger("flight")
 
@@ -130,7 +131,7 @@ class Flight:
         self.task: asyncio.Task | None = None
         self.arrival_task: asyncio.Task | None = None
         self.autopause_task: asyncio.Task | None = None
-        self.log = AcarsLog(log_path or Path(__file__).resolve().parent / "acars_log.jsonl")
+        self.log = AcarsLog(log_path or DATA / "acars_log.jsonl")
         self.reset_state()
 
     def reset_state(self):

@@ -66,7 +66,8 @@ class RECV(ctypes.Structure):
     _fields_ = [("dwSize", ctypes.c_uint32), ("dwVersion", ctypes.c_uint32), ("dwID", ctypes.c_uint32)]
 
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+from paths import DATA, RES
+HERE = str(DATA)
 
 
 def dll_candidates() -> list[str]:
@@ -83,6 +84,9 @@ def dll_path() -> str | None:
     for p in dll_candidates():
         if os.path.exists(p):
             return p
+    bundled = os.path.join(str(RES), "SimConnect.dll")       # inside PrintDesk.exe's folder
+    if RES != DATA and os.path.exists(bundled):
+        return bundled
     spec = importlib.util.find_spec("SimConnect")
     if spec and spec.submodule_search_locations:
         for folder in spec.submodule_search_locations:

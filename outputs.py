@@ -8,6 +8,7 @@ import logging
 import aiohttp
 
 from slips import Slip, render_text, _columns, _hard_wrap, _kv, _wrap
+from paths import DATA
 
 log = logging.getLogger("outputs")
 
@@ -198,7 +199,7 @@ class EscPosOutput:
         from pathlib import Path
         from printers import PrinterLock, send_local, send_network
         data = self.build(slip)
-        async with PrinterLock(Path(__file__).resolve().parent / "printer.lock"):
+        async with PrinterLock(DATA / "printer.lock"):
             if self.connection == "usb":
                 await send_local(self.usb_name, data)
             else:

@@ -17,7 +17,7 @@ from rules import Engine
 from state import State
 
 log = logging.getLogger("printdesk")
-HERE = Path(__file__).resolve().parent
+from paths import DATA as HERE   # settings, logins, logs: next to printdesk.py or PrintDesk.exe
 SOURCES = {"twitch": "Twitch", "streamelements": "StreamElements", "youtube": "YouTube"}
 TOKENS = HERE / "twitch_tokens.json"
 OUTPUT_NAMES = ("console", "pushover", "printer")

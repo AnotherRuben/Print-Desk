@@ -16,7 +16,7 @@ from printers import lan_ip, list_local_printers, scan_network
 from slips import Layouts, render_text
 
 log = logging.getLogger("panel")
-HERE = Path(__file__).resolve().parent
+from paths import RES as HERE    # the pages that come with Print Desk
 
 
 def rules_summary(cfg):

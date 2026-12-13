@@ -1,0 +1,42 @@
+name: Build PrintDesk.exe
+
+# Every push and pull request: builds the .exe and keeps it as a download on the run's page.
+# A published release: also attaches PrintDesk-windows.zip to the release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install --disable-pip-version-check -r requirements.txt pyinstaller
+      - name: Build
+        run: python tools/build_exe.py
+      - name: Check it starts
+        shell: pwsh
+        run: |
+          $out = & dist\PrintDesk\PrintDesk.exe --help 2>&1 | Out-String
+          Write-Output $out
+          if ($LASTEXITCODE -ne 0 -or $out -notmatch "Print Desk") { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PrintDesk-windows
+          path: dist/PrintDesk
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/PrintDesk-windows.zip --clobber

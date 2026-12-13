@@ -15,3 +15,7 @@ emote_cache/
 stream_log_images/
 __pycache__/
 *.tmp
+
+# Building PrintDesk.exe
+dist/
+build/
