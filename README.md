@@ -13,6 +13,24 @@ to your phone through Pushover, or both.
 
 ## Install
 
+### The easy way: PrintDesk.exe
+
+No Python needed. On GitHub, open **Releases** (right side of the page), download
+`PrintDesk-windows.zip` from the newest release and unzip it somewhere you'll keep it (for
+example `Documents\Print Desk`). Double-click **PrintDesk.exe** and open
+**http://localhost:8770/settings**.
+
+- The first time, Windows may say "Windows protected your PC": click **More info** and
+  **Run anyway**. Print Desk isn't signed with a paid certificate, which is why Windows asks.
+  Some antivirus programs also wrongly flag unsigned programs made with Python; if yours does,
+  allow `PrintDesk.exe`.
+- Your settings and logins are kept next to `PrintDesk.exe`. To update, unzip the new version
+  over the old folder.
+- Tools that can only start an .exe (an EFB launcher, say) can point straight at `PrintDesk.exe`.
+- The commands further down work the same way: `PrintDesk.exe test all`, `PrintDesk.exe ofp`.
+
+### With Python
+
 1. **Download Print Desk**: on GitHub, press the green **Code** button and choose
    **Download ZIP**, then unzip it somewhere you'll keep it (for example `Documents\Print Desk`).
 2. **Double-click `install.bat`**.

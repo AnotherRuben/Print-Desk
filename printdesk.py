@@ -23,6 +23,7 @@ import aiohttp
 
 import config_io
 from app import App, HERE, TOKENS, build_output, make_history, output_list
+from paths import FROZEN
 from outputs import Dispatcher
 from rules import Engine
 from slips import Layouts
@@ -192,6 +193,8 @@ def cli():
         print("\nStopped.")
     except Exception as e:
         log.error("%s", e)
+        if FROZEN:                                     # double-clicked: keep the window open to read it
+            input("Press Enter to close.")
         sys.exit(1)
 
 
